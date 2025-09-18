@@ -1,0 +1,229 @@
+body {
+    background-color: #f2e9db;
+    margin: 0;
+    background-image: url("../images/flourBackground.png");
+    background-attachment: fixed;
+    font-family: "Caveat Brush", cursive;
+
+}
+
+h1 {
+    font-size: 4rem;
+    color: #001f3c;
+    text-align: center;
+}
+
+#recipeList h2 {
+
+    text-align: center;
+
+}
+
+
+#mainPage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+   
+}
+
+.btnAdd {
+    display: block;
+   
+    text-align: center;
+}
+
+.btn {
+    background-color: #001f3c;
+    color: #f2e9db;
+    width: 10rem;
+    padding: 0.5rem;
+    border-radius: 7px;
+    font-family: "Caveat Brush", cursive;
+    font-size: 1.5rem;
+    border: 1px solid #f2e9db;
+
+}
+
+.smallBtn {
+    background-color: #001f3c;
+    color: #f2e9db;
+    width: 3rem;
+    padding: 0.5rem;
+    border-radius: 7px;
+    font-family: "Caveat Brush", cursive;
+    font-size: 1.5rem;
+    border: 1px solid #f2e9db;
+
+
+}
+
+.carousel {
+  display:grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 40%;
+  width: 70vw;
+
+  list-style: none;
+  
+    padding:0.5rem;
+    border : 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+
+  gap:2rem;
+  anchor-name: --carousel;
+
+  >li {
+    scroll-snap-align: center;
+    color: #001f3c;
+    border : 0;
+     padding: 1rem;
+     background-color: #f2e9db;
+     border-radius: 10px;
+  }
+
+  scrollbar-color: #001f3c #f2e9db;
+}
+
+.carousel::scroll-button(*){
+    position:fixed;
+    position-anchor: --carousel;
+    margin: 0.5rem;
+
+    background-color: #001f3c;
+    color: #f2e9db;
+    width: 3rem;
+    padding: 0.5rem;
+    border-radius: 7px;
+    font-family: "Caveat Brush", cursive;
+    font-size: 1.5rem;
+    border: 1px solid #f2e9db;
+
+}
+
+.carousel::scroll-button(right) {
+    content: '>>';
+    position-area: center right;
+}
+
+.carousel::scroll-button(left) {
+    content: '<<';
+     position-area: center left;
+}
+
+.detailsDiv h3,
+.detailsDiv p {
+    margin: 0;
+}
+
+.detailsDiv {
+    display: flex;
+    
+    gap: 3rem;
+}
+
+.mainPageLi {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.timeDiv, .infoDiv{
+    display:flex;
+    flex-direction: column;
+    gap : 10px;
+}
+
+.itemImage{
+    width: 180px;
+    border-radius: 10px;
+}
+
+.mainInfoDiv{
+    display: flex;
+    flex-direction: column;
+     align-items: center;
+}
+
+
+.sideInfoDiv{
+    display: flex;
+    flex-direction:column;
+}
+
+.photoIngredientsDiv{
+    display:flex;
+}
+
+.viewerInstructions{
+    display:flex;
+}
+
+.viewerItemImage {
+    max-width: 40%;
+}
+
+
+#recipeViewDialog {
+    border-radius: 5px;
+    background-color: #447D9B;
+    border: 1px solid #00305a;
+    color: #fff;
+    width: 90vw;
+    max-width: 600px;
+    min-height: 200px;
+    padding: 20px;
+  
+}
+
+#formDiv {
+    display:flex;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+   
+}
+
+.viewerSideInfo, .viewerServesDiv{
+    padding: 0;
+    margin:0;
+}
+
+ @media (width <= 760px) {
+  .itemImage{
+    width: 100px;
+   
+  }
+}
+
+@media (width <= 736px) {
+  .itemImage{
+    width: 75px;
+   
+  }
+}
+
+
+@media (width <= 666px) {
+  .detailsDiv{
+    flex-direction: column;
+  }
+  .list li {
+    display: none; /* Hide all list items */
+  }
+  .list li:nth-child(1) {
+    display: block; /* Show only the first list item */
+  }
+
+ 
+}
