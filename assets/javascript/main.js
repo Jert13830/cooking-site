@@ -1,14 +1,180 @@
 const recipeViewDialog = document.querySelector("#recipeViewDialog");
+const addRecipeDialog = document.querySelector("#addRecipeDialog");
+const btnAddRecipe = document.querySelector("#btnAddRecipe");
+const addFormDiv = document.querySelector("#addFormDiv");
+const formDiv = document.querySelector("#formDiv");
+const ingredientRow = document.querySelector("#ingredientRow");
+const ingredientRows = document.querySelector("#ingredientRows");
+const recipeForm = document.querySelector("#newRecipeForm");
+const btnAddNewRecipe = document.querySelector("#btnAddNewRecipe");
+const addIngredientDialog = document.querySelector("#addIngredientDialog");
 
+/************************* DATABASE ************************************/
 async function getRecipes() {
     const repsonse = await fetch("http://localhost:3000/recipes", {
         method: "GET",
     });
 
     const data = await repsonse.json();
-   // console.log(data);
+  
     return data;
 }
+
+async function getIngredients() {
+    const repsonse = await fetch("http://localhost:3000/ingredients", {
+        method: "GET",
+    });
+
+    const data = await repsonse.json();
+    return data;
+}
+
+async function createRecipe(newRecipe){
+
+   try {
+    const response = await fetch("http://localhost:3000/recipes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" }, // ✅ important
+      body: JSON.stringify(newRecipe)
+    });
+
+    // Check if server responded successfully
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({})); // try to read error JSON if any
+      throw new Error(`Server Error: ${response.status} ${response.statusText} - ${JSON.stringify(errorData)}`);
+    }
+
+    const data = await response.json();
+    console.log("Recipe created successfully:", data);
+    return data; // return data to caller if needed
+  } catch (err) {
+    console.error("Failed to create recipe:", err.message);
+    // Optionally rethrow so caller can handle it
+    throw err;
+  }
+   
+}
+
+/************************* END DATABASE ****************************************/
+
+function newIngredient(){
+  addIngredientDialog.showModal();
+}
+
+async function addIngredient() {
+
+  //Create the ingredient drop down select list
+  const row = await createSelect();
+  const ingredientList = document.createElement("div");
+  ingredientList.id="ingredientList";
+  ingredientList.appendChild(row);
+
+  //Create the quantity input field
+  const nbDiv = document.createElement("div");
+  const nbInput = document.createElement("input");
+  nbInput.id = "nbInput";
+  nbInput.type ="number";
+  nbDiv.appendChild(nbInput);
+
+  //Create the unit drop down select list
+  const quantityDiv = document.createElement("div");
+  const quantitySelect = document.createElement("select");
+  quantitySelect.id="quantitySelect";
+
+  const option = document.createElement("option");
+
+  option.value = "g";
+  option.textContent = "g";
+  quantitySelect.appendChild(option);
+
+  const option1 = document.createElement("option");
+  option1.value = "kg";
+  option1.textContent = "kg";
+  quantitySelect.appendChild(option1);
+
+  const option2 = document.createElement("option");
+  option2.value = "ml";
+  option2.textContent = "ml";
+  quantitySelect.appendChild(option2);
+
+  const option3 = document.createElement("option");
+  option3.value = "l";
+  option3.textContent = "l";
+  quantitySelect.appendChild(option3);
+
+  const option4 = document.createElement("option");
+  option4.textContent = "pcs";
+  quantitySelect.appendChild(option4);
+
+  quantityDiv.appendChild(quantitySelect);
+
+  const ingredientRow = document.createElement("div");
+  ingredientRow.id="ingredientRow";
+
+  //put all 3 element in a row
+  ingredientRow.appendChild(ingredientList);
+  ingredientRow.appendChild(nbDiv);
+  ingredientRow.appendChild(quantityDiv);
+
+  //Add the row
+  ingredientRows.appendChild(ingredientRow); 
+
+}
+
+async function createSelect() {
+  const wrapper = document.createElement("div");
+  wrapper.className = "ingredientRow";
+
+  const select = document.createElement("select");
+
+  const defaultOption = document.createElement("option");
+  defaultOption.value = "";
+  defaultOption.textContent = "Select an ingredient...";
+  select.appendChild(defaultOption);
+
+  const ingredients = await getIngredients(); // async call
+
+  ingredients.forEach(ingredient => {
+    const option = document.createElement("option");
+    option.value = ingredient._id;
+    option.textContent = ingredient.name;
+    select.appendChild(option);
+  });
+
+  const otherOption = document.createElement("option");
+  otherOption.value = "other";
+  otherOption.textContent = "Other (add new)";
+  otherOption.onclick = newIngredient();
+  select.appendChild(otherOption);
+
+  const input = document.createElement("input");
+  input.type = "text";
+  input.placeholder = "Enter new ingredient";
+  input.style.display = "none";
+
+  select.addEventListener("change", () => {
+    input.style.display = select.value === "other" ? "inline-block" : "none";
+    input.required = select.value === "other";
+  });
+
+  wrapper.appendChild(select);
+  wrapper.appendChild(input);
+  return wrapper;
+}
+
+
+//If Add recipe button is clicked
+btnAddRecipe.addEventListener('click', function () {
+    addRecipe();
+    addIngredient();
+});
+
+function  addRecipe(){
+     addRecipeDialog.showModal();
+
+     
+}
+
 
 function viewRecipe(recipe){
     //Create the recipe viewer
@@ -121,6 +287,21 @@ function viewRecipe(recipe){
 
    viewerSideInfo.appendChild(viewerDifficultyDiv); 
 
+      // Category div
+
+  const viewerCategoryDiv = document.createElement("div");    
+   viewerCategoryDiv.classList.add("viewerCatergoryDiv");
+
+   const viewerCatergoryTitle = document.createElement("h3");
+   viewerCatergoryTitle.textContent = "Category :";    
+   const cat = document.createElement("p");
+   cat.textContent = recipe.category;    
+
+   viewerCategoryDiv.appendChild(viewerCatergoryTitle);
+   viewerCategoryDiv.appendChild(cat);
+
+   viewerSideInfo.appendChild(viewerCategoryDiv); 
+
      // Serves div
    const viewerServesDiv = document.createElement("div");    
    viewerServesDiv.classList.add("viewerServesDiv");
@@ -138,12 +319,37 @@ function viewRecipe(recipe){
 }
 
 function getRecipeIngredients(recipe) {
+  /* 
   return recipe.ingredients.map(i => ({
     name: i.ingredient.name,
     quantity: i.quantity,
     unit: i.unit
-  }));
+  }));*/
+
+  // First, build a quick lookup for ingredientDetails by _id:
+const ingredientLookup = recipe.ingredientDetails.reduce((acc, item) => {
+  acc[item._id] = item;
+  return acc;
+}, {});
+
+// Then, map over the ingredients array and merge name + quantity:
+const mappedIngredients = recipe.ingredients.map(item => {
+  const details = ingredientLookup[item.ingredient];
+  return {
+    name: details ? details.name : "Unknown",
+    quantity: item.quantity,
+    unit: item.unit
+  };
+});
+
+
+return recipe.ingredients.map(i => ({
+  name: recipe.ingredientDetails.find(d => d._id === i.ingredient)?.name || "Unknown",
+  quantity: i.quantity,
+  unit: i.unit
+}));
 }
+
 
  function displayRecipe(recipe) {
     // Create a list item for recipe
@@ -258,5 +464,36 @@ async function loopThroughRecipes(){
 
 }
 
+
+btnAddNewRecipe.addEventListener("click", () => {
+   
+    const title = document.querySelector("#addTitle").value;
+    const instructions = document.querySelector("#addInstructions").value;
+    const preparationTime =  document.querySelector("#addPrepTime").value;
+    const cookingTime =  document.querySelector("#addCookingTime").value;
+    const difficulty =  document.querySelector("#difficultySelect").value;
+    const category =  document.querySelector("#categorySelect").value;
+    const serves =  document.querySelector("#addServe").value;
+    let ingredients = [];
+
+    const rows = document.querySelectorAll("#ingredientRow");
+
+    rows.forEach((row, index) => {
+    const selects = row.querySelectorAll("select");
+    const numberInput = row.querySelector("input[type='number']");
+
+    if (selects[0].value !== ""){
+          ingredients.push({
+            ingredient: selects[0].value,
+            quantity: numberInput.value,
+            unit: selects[1].value
+          });
+    }
+  });    
+
+     createRecipe ({title,ingredients,instructions,preparationTime,cookingTime,difficulty,category,serves});
+     loopThroughRecipes();
+
+});
 
 loopThroughRecipes();

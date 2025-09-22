@@ -20,7 +20,7 @@
             <main>
                 <ul id="recipeList" class="carousel">
                 </ul>
-                <button class="btn btnAdd">Add recipe</button>
+                <button class="btn btnAdd" id="btnAddRecipe">Add</button>
             </main>
         </div>
     </section>
@@ -35,6 +35,96 @@
                 <button class="smallBtn">&#x1F5D1;</button>
             </form>
         </dialog >
+    </section>
+    <section id="sectionAdd">
+        <dialog id="addRecipeDialog">
+            <form method="dialog" id="newRecipeForm">
+                <div id="addFormDiv">
+                    <div id="addMain">
+                        <div>
+                            <input type="text" name="addTitle" id="addTitle" placeholder="Recipe Title" required pattern="^[A-Za-z0-9\s'’&,:!\?\-–]+(?:\(\s*[A-Za-z0-9\s]+\s*\))?(?:\s*(?:with|in|and)\s+[A-Za-z0-9\s'’&,:!\?\-–]+)?$">                           
+                        </div>
+                        <div id="imgIng">
+                            <div id="addImg">
+                                <input class="itemImage" type="image" src="./assets/images/comingSoon.jpg" alt="">
+                            </div>
+                            <div>
+                                <div id="ingredientRows">
+                                    
+                                </div>
+                                <div id="addIngredientBtnDiv">
+                                     <button id="addIngredientBtn" type="button" onclick="addIngredient()">+ Add Ingredient</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <textarea id="addInstructions" name="addInstructions" rows="6" cols="60" placeholder="Recipe instructions" required></textarea>
+                        </div>
+                    </div>
+                    <div id="addSide">
+                        
+                        <div>Prepartion time :</div>
+                        <div>
+                            <input id="addPrepTime" type="number" pattern="^(?:[1-9]|[1-9][0-9]|[1-3][0-9][0-9]|400)$" placeholder="Preparation time (min)">
+                        </div>
+                    
+                    
+                        <div>Prepartion cooking :</div>
+                        <div>
+                            <input id="addCookingTime" type="number" pattern="^(?:[1-9]|[1-9][0-9]|[1-3][0-9][0-9]|400)$" placeholder="Cooking time (min)">
+                        </div>
+
+                        <div>Difficulty :</div>
+                        <div id="addDifficulty">
+                            <select name="difficultySelect" id="difficultySelect">
+                                <option value="">-- Choose difficulty --</option>
+                                <option value="easy">Easy</option>
+                                <option value="average">Average</option>
+                                <option value="difficult">Difficult</option>
+                            </select>
+                        </div>              
+                        
+                        <div>Category :</div>
+                        <div id="addCategory">
+                            <select name="categorySelect" id="categorySelect">
+                                <option value="">-- Choose category --</option>
+                                <option value="starter">Starter</option>
+                                <option value="main dish">Main dish</option>
+                                <option value="dessert">Dessert</option>
+                            </select>
+                        </div>              
+
+                        <div>Serves :</div>
+
+                        <div id="addDivServe">
+                                <input id="addServe" type="number" pattern="^(?:[1-9]|[1-9][0-9]|[1-3][0-9][0-9]|20)$" placeholder="Nb of parts">
+                        </div>
+                    
+                    </div>
+                </div>
+                <div id="addRecipeBtn">
+                    <button  class="medBtn" name="btnAddNewRecipe" id="btnAddNewRecipe" >Add</button>
+                    <button class="medBtn" name="btnRestNewRecipe" id="btnResetNewRecipe" type="reset">Reset</button>
+                    <button  class="medBtn" name="btnCancelNewRecipe" id="btnCancelNewRecipe" value="Cancel" formnovalidate>Cancel</button>
+                </div>
+            </form>
+        </dialog >
+    </section>
+    <section id="sectionAddIngredient">
+        <dialog id="addIngredientDialog">
+            <form method="dialog" id="newIngredientForm">
+                <div id="addIngredientFormDiv">
+                    <input type="text" placeholder="Ingredient name">
+                    <input type="text" placeholder="Ingredient colour">
+                    <input type="text" placeholder="Ingredient origin">
+                </div>
+                <div id="addIngredientBtn">
+                    <button  class="medBtn" name="btnAddNewingredient" id="btnAddNewIngredient" >Add</button>
+                    <button class="medBtn" name="btnRestNewIngredient" id="btnResetNewIngredient" type="reset">Reset</button>
+                    <button  class="medBtn" name="btnCancelNewIngredient" id="btnCancelNewIngredient" value="Cancel" formnovalidate>Cancel</button>
+                </div>
+            </form>
+        </dialog>
     </section>
 <script src="./assets/javascript/main.js"></script>
 </body>
